@@ -8,7 +8,9 @@ dependencies = [
     "altair",
     "duckdb",
     "marimo",
+    "pandas",
     "polars",
+    "pyarrow",
     "python-dotenv",
     "requests",
 ]

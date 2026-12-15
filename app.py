@@ -158,7 +158,7 @@ def _(draft_button, mo, os, requests, selected):
             "https://openrouter.ai/api/v1/chat/completions",
             headers={"Authorization": f"Bearer {api_key}"},
             json={
-                "model": "openai/gpt-4o-mini",
+                "model": "deepseek/deepseek-v4.1-flash-1017",
                 "messages": [
                     {
                         "role": "system",
@@ -173,12 +173,24 @@ def _(draft_button, mo, os, requests, selected):
                     },
                     {"role": "user", "content": prompt},
                 ],
-                "max_tokens": 400,
+                "max_tokens": 3000,
+                "reasoning": {"effort": "low"},
             },
-            timeout=30,
+            timeout=90,
         )
-        response.raise_for_status()
-        return response.json()["choices"][0]["message"]["content"]
+        if not response.ok:
+            return (
+                f"**OpenRouter error {response.status_code}**\n\n"
+                f"```\n{response.text[:2000]}\n```"
+            )
+        message = response.json()["choices"][0]["message"]
+        content = message.get("content") or message.get("reasoning") or message.get("reasoning_content")
+        if not content:
+            return (
+                "**No email text came back.** Raw response:\n\n"
+                f"```\n{response.text[:2000]}\n```"
+            )
+        return content
 
     if draft_button.value:
         email_text = draft_email(selected)
