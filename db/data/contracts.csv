@@ -1,0 +1,45 @@
+ContractID,InstrumentID,CustomerID,Tier,ContractStart,ContractEnd,Notes
+1,1,1,Silver,2026-02-24,2027-02-24,Renewal likely but customer wants Gold-tier pricing compared against current Silver coverage.
+2,2,1,Silver,2025-11-28,2026-11-28,Instrument still in active use per last service call; strong win-back candidate.
+3,3,2,,,,No service agreement on file; customer has called for time-and-materials repairs twice this year.
+4,4,2,Silver,2025-08-02,2026-08-02,Lapsed during a budget freeze; lab manager said to check back next quarter.
+5,5,3,Gold,2026-03-13,2027-03-13,Contact on file may be outdated; confirm current lab manager before sending the renewal quote.
+6,6,4,Gold,2025-09-06,2026-09-06,Contract lapsed; customer has not responded to the last two outreach attempts.
+7,7,4,Silver,2026-02-14,2027-02-14,Renewal likely but customer wants Gold-tier pricing compared against current Silver coverage.
+8,8,4,,,,Off-contract for over a year; multiple units at this site could be bundled into one new agreement.
+9,9,5,Silver,2025-04-27,2026-04-27,Contract lapsed; customer has not responded to the last two outreach attempts.
+10,10,6,Bronze,2026-02-03,2027-02-03,Multiple units at this site are on separate contracts -- good candidate to consolidate onto one renewal.
+11,11,6,Gold,2026-01-30,2027-01-30,Customer mentioned they are evaluating a competitor service plan; renew promptly to retain.
+12,12,7,Silver,2025-05-09,2026-05-09,"Contact info on file is outdated -- phone number no longer in service, email bounced."
+13,13,8,Gold,2026-02-10,2027-02-10,Contact on file may be outdated; confirm current lab manager before sending the renewal quote.
+14,14,8,Bronze,2025-12-29,2026-12-29,Multiple units at this site are on separate contracts -- good candidate to consolidate onto one renewal.
+15,15,9,Gold,2026-02-20,2027-02-20,Multiple units at this site are on separate contracts -- good candidate to consolidate onto one renewal.
+16,16,9,Gold,2026-02-13,2027-02-13,Contact on file may be outdated; confirm current lab manager before sending the renewal quote.
+17,17,10,,,,Customer requested a quote for service coverage after a recent unplanned repair.
+18,18,10,Bronze,2025-09-04,2026-09-04,Lapsed during a budget freeze; lab manager said to check back next quarter.
+19,19,11,Bronze,2026-01-21,2027-01-21,Budget confirmed for next fiscal year; lab director is the approver. Ready to renew once quote is sent.
+20,20,11,,,,No service agreement on file; customer has called for time-and-materials repairs twice this year.
+21,21,12,Bronze,2026-02-22,2027-02-22,Contact on file may be outdated; confirm current lab manager before sending the renewal quote.
+22,22,12,,,,No service agreement on file; customer has called for time-and-materials repairs twice this year.
+23,23,13,Silver,2025-10-21,2026-10-21,Contract lapsed; customer has not responded to the last two outreach attempts.
+24,24,14,Silver,2025-04-11,2026-04-11,Instrument still in active use per last service call; strong win-back candidate.
+25,25,14,Bronze,2026-01-15,2027-01-15,Customer mentioned they are evaluating a competitor service plan; renew promptly to retain.
+26,26,15,Bronze,2026-02-03,2027-02-03,Customer mentioned they are evaluating a competitor service plan; renew promptly to retain.
+27,27,16,Gold,2026-03-11,2027-03-11,Budget confirmed for next fiscal year; lab director is the approver. Ready to renew once quote is sent.
+28,28,16,Gold,2026-01-21,2027-01-21,Budget confirmed for next fiscal year; lab director is the approver. Ready to renew once quote is sent.
+29,29,17,,,,Instrument purchased under capital budget; currently off contract -- reach out before the warranty window closes.
+30,30,18,Silver,2025-02-05,2026-02-05,"Contact info on file is outdated -- phone number no longer in service, email bounced."
+31,31,18,,,,No service agreement on file; customer has called for time-and-materials repairs twice this year.
+32,32,19,,,,Off-contract for over a year; multiple units at this site could be bundled into one new agreement.
+33,33,19,Silver,2025-07-13,2026-07-13,"Contact info on file is outdated -- phone number no longer in service, email bounced."
+34,34,19,,,,"New install, no coverage yet. Lab manager open to a call to discuss options."
+35,35,20,Bronze,2025-02-03,2026-02-03,Contract lapsed; customer has not responded to the last two outreach attempts.
+36,36,21,,,,No service agreement on file; customer has called for time-and-materials repairs twice this year.
+37,37,21,Silver,2025-01-08,2026-01-08,Contract lapsed; customer has not responded to the last two outreach attempts.
+38,38,22,Bronze,2026-02-22,2027-02-22,Budget confirmed for next fiscal year; lab director is the approver. Ready to renew once quote is sent.
+39,39,22,Silver,2026-02-09,2027-02-09,Renewal likely but customer wants Gold-tier pricing compared against current Silver coverage.
+40,40,22,Bronze,2025-08-16,2026-08-16,Lapsed during a budget freeze; lab manager said to check back next quarter.
+41,41,23,,,,Off-contract for over a year; multiple units at this site could be bundled into one new agreement.
+42,42,24,Bronze,2026-01-16,2027-01-16,Renewal likely but customer wants Gold-tier pricing compared against current Silver coverage.
+43,43,24,Bronze,2025-05-09,2026-05-09,Contract lapsed; customer has not responded to the last two outreach attempts.
+44,44,24,Gold,2025-09-27,2026-09-27,Lapsed during a budget freeze; lab manager said to check back next quarter.
