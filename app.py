@@ -45,7 +45,13 @@ def _(duckdb, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""## 1. Pick a stage""")
+    mo.md(
+        r"""
+        ## 1. Pick a stage
+
+        Choose which group of accounts to work: renewing soon, already lapsed, or never had a contract at all.
+        """
+    )
     return
 
 
@@ -65,6 +71,7 @@ def _(ask, stage_picker):
     board_df = ask(f"""
         SELECT
             ContractID, CustomerName, City, State, Model, Category,
+            ContactFirstName, ContactLastName, ContactTitle,
             Tier, ContractStart, ContractEnd, AnnualValue, Notes
         FROM account_board
         WHERE Stage = '{stage_picker.value}'
@@ -76,7 +83,13 @@ def _(ask, stage_picker):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""## 2. Accounts in this stage""")
+    mo.md(
+        r"""
+        ## 2. Accounts in this stage
+
+        Every account in that stage for this territory, ranked by estimated annual value so the biggest opportunities sort to the top.
+        """
+    )
     return
 
 
@@ -89,7 +102,13 @@ def _(board_df, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""## 3. Value by account""")
+    mo.md(
+        r"""
+        ## 3. Value by account
+
+        The same accounts as a quick visual, so you can spot the highest-value opportunities at a glance.
+        """
+    )
     return
 
 
@@ -147,8 +166,14 @@ def _(draft_button, mo, os, requests, selected):
         if not api_key:
             return "Set OPENROUTER_API_KEY (locally in .env, or in Render's Environment settings) to enable this step."
 
+        contact_name = f"{row['ContactFirstName'] or ''} {row['ContactLastName'] or ''}".strip()
+        contact_line = (
+            f"{contact_name}, {row['ContactTitle']}" if contact_name else "no contact on file"
+        )
+
         prompt = (
             f"Customer: {row['CustomerName']} ({row['City']}, {row['State']})\n"
+            f"Contact: {contact_line}\n"
             f"Instrument: {row['Model']} ({row['Category']})\n"
             f"Current/likely tier: {row['Tier'] or 'none yet (off-contract)'}\n"
             f"Estimated annual value: ${row['AnnualValue']:,.2f}\n"
@@ -166,9 +191,14 @@ def _(draft_button, mo, os, requests, selected):
                             "You are a service sales rep's assistant at a lab-instrument "
                             "service company. Draft a short, friendly, professional outreach "
                             "email (120-180 words) to the lab contact about their instrument "
-                            "service contract. Reference the specific situation in the rep "
-                            "notes. End with one clear call to action. Do not invent facts "
-                            "not present in the notes."
+                            "service contract. If a contact name is given, open by addressing "
+                            "them by first name, and work their title in naturally if it helps "
+                            "the message land with the right person (for example, confirming "
+                            "they are still the right contact if the notes suggest contact "
+                            "info may be outdated). If no contact is on file, open with a "
+                            "brief generic greeting instead of inventing a name. Reference the "
+                            "specific situation in the rep notes. End with one clear call to "
+                            "action. Do not invent facts not present in the notes."
                         ),
                     },
                     {"role": "user", "content": prompt},

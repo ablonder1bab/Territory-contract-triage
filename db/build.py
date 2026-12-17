@@ -109,6 +109,10 @@ with duckdb.connect(DATABASE) as con:
             cust.CustomerName,
             cust.City,
             cust.State,
+            con.FirstName AS ContactFirstName,
+            con.LastName AS ContactLastName,
+            con.Title AS ContactTitle,
+            con.Email AS ContactEmail,
             c.Tier,
             c.ContractStart,
             c.ContractEnd,
@@ -127,6 +131,13 @@ with duckdb.connect(DATABASE) as con:
             ON pl.Model = i.Model
             AND pl.Tier = COALESCE(c.Tier, 'Silver')
             AND CURRENT_DATE BETWEEN pl.ValidFrom AND pl.ValidTo
+        LEFT JOIN (
+            -- one contact per customer: the lowest ContactID on file, treated
+            -- as the "primary" contact for that account
+            SELECT *
+            FROM Contacts
+            QUALIFY ROW_NUMBER() OVER (PARTITION BY CustomerID ORDER BY ContactID) = 1
+        ) con ON con.CustomerID = cust.CustomerID
     """)
 
     row_counts = con.sql("""
