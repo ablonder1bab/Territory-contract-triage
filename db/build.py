@@ -15,9 +15,10 @@ DATABASE.unlink(missing_ok=True)
 
 with duckdb.connect(DATABASE) as con:
     # ---- Instrument_Catalog: THE REAL-DATA TABLE -------------------------
-    # Model/Category/SourceURL are real Leica Biosystems product names,
-    # extracted by fetch_real_data.py from Leica's own public product pages
-    # (saved verbatim in db/data/raw_sources/). See README for the source links.
+    # Model/Category/SourceURL are real Leica Biosystems product names.
+    # db/fetch_real_data.py fetches Leica's own public product pages live,
+    # every run, and parses the product names out of that live response.
+    # See README for the source links.
     con.execute("""
         CREATE TABLE Instrument_Catalog (
             Model VARCHAR PRIMARY KEY,

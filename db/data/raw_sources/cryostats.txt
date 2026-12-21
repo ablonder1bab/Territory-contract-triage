@@ -1,7 +1,0 @@
-SOURCE URL: https://www.leicabiosystems.com/histology-equipment/cryostats/
-FETCHED: 2026-12-13
-
-### Leica CM1950
-### Leica CM1860 UV
-### Leica CM3050 S
-### Leica CM3600 XP
